@@ -1,0 +1,125 @@
+<div class="row mb-4">
+  <div class="col-md-12">
+    <h1>Incident Details</h1>
+    <hr>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5>Report Information</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>Status:</strong> 
+          <span class="badge badge-<%= incidence.status === 'closed' ? 'success' : incidence.status === 'in-progress' ? 'info' : 'warning' %>">
+            <%= incidence.status %>
+          </span>
+        </p>
+        <p><strong>Severity:</strong> 
+          <span class="badge badge-<%= incidence.severity === 'critical' ? 'danger' : incidence.severity === 'high' ? 'warning' : 'info' %>">
+            <%= incidence.severity %>
+          </span>
+        </p>
+        <p><strong>Date:</strong> <%= new Date(incidence.reportDate).toLocaleDateString() %></p>
+        <p><strong>Time:</strong> <%= incidence.reportTime %></p>
+        <p><strong>Location:</strong> <%= incidence.location %></p>
+        <p><strong>Reported By:</strong> <%= incidence.reportedBy %></p>
+        <p><strong>Created:</strong> <%= new Date(incidence.createdAt).toLocaleString() %></p>
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5>Hazard Observation</h5>
+      </div>
+      <div class="card-body">
+        <p><%= incidence.hazardObservation %></p>
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5>Update Status</h5>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="/incidences/<%= incidence.id %>/update-status">
+          <div class="form-group">
+            <select class="form-control" name="status" required>
+              <option value="pending" <%= incidence.status === 'pending' ? 'selected' : '' %>>Pending</option>
+              <option value="in-progress" <%= incidence.status === 'in-progress' ? 'selected' : '' %>>In Progress</option>
+              <option value="closed" <%= incidence.status === 'closed' ? 'selected' : '' %>>Closed</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Update Status</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5>Queries/Actions (<%= incidence.Queries.length %>)</h5>
+      </div>
+      <div class="card-body">
+        <% if (incidence.Queries.length === 0) { %>
+          <p class="text-muted">No queries yet.</p>
+        <% } else { %>
+          <div class="list-group">
+            <% incidence.Queries.forEach(query => { %>
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="flex-grow-1">
+                    <h6><%= query.description %></h6>
+                    <p class="text-muted mb-2"><%= query.notes %></p>
+                    <small>
+                      Status: <span class="badge badge-info"><%= query.status %></span>
+                      <% if (query.isAutoEliminated) { %>
+                        <span class="badge badge-success">Auto-Eliminated</span>
+                      <% } %>
+                    </small>
+                  </div>
+                  <form method="POST" action="/queries/<%= query.id %>/status" class="form-inline">
+                    <select class="form-control form-control-sm mr-2" name="status" required>
+                      <option value="open" <%= query.status === 'open' ? 'selected' : '' %>>Open</option>
+                      <option value="in-progress" <%= query.status === 'in-progress' ? 'selected' : '' %>>In Progress</option>
+                      <option value="resolved" <%= query.status === 'resolved' ? 'selected' : '' %>>Resolved</option>
+                      <option value="closed" <%= query.status === 'closed' ? 'selected' : '' %>>Closed</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-success mr-2">Update</button>
+                    <form method="POST" action="/queries/<%= query.id %>/delete" style="display:inline;">
+                      <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                  </form>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5>Add New Query</h5>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="/queries/<%= incidence.id %>/add">
+          <div class="form-group">
+            <textarea class="form-control" name="description" placeholder="Describe the query or action needed..." rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-success">Add Query</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-md-8">
+    <a href="/" class="btn btn-secondary">Back to Dashboard</a>
+    <form method="POST" action="/incidences/<%= incidence.id %>/delete" style="display:inline;">
+      <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure? This will delete the entire incident and all queries.')">Delete Incident</button>
+    </form>
+  </div>
+</div>

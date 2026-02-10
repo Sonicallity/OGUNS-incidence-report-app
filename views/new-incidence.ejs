@@ -1,0 +1,95 @@
+<div class="mb-4">
+  <h1 class="display-4"><i class="fas fa-plus-circle"></i> Create New Incident Report</h1>
+  <p class="text-muted">Log a detailed hazard observation with location, time, and severity information</p>
+  <hr class="my-4">
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-pen-to-square"></i> Incident Details</h5>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="/incidences/create" class="needs-validation">
+          <div class="form-group">
+            <label for="reportedBy"><i class="fas fa-user"></i> Reported By *</label>
+            <input type="text" class="form-control" id="reportedBy" name="reportedBy" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="location"><i class="fas fa-map-marker-alt"></i> Location *</label>
+            <input type="text" class="form-control" id="location" name="location" placeholder="e.g., Building A, Floor 2, Room 203" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="reportDate"><i class="fas fa-calendar"></i> Date *</label>
+              <input type="date" class="form-control" id="reportDate" name="reportDate" required>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="reportTime"><i class="fas fa-clock"></i> Time *</label>
+              <input type="time" class="form-control" id="reportTime" name="reportTime" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="severity"><i class="fas fa-exclamation-triangle"></i> Severity Level *</label>
+            <select class="form-control" id="severity" name="severity" required>
+              <option value="">-- Select severity level --</option>
+              <option value="low">🟢 Low - Minor issue, no immediate action needed</option>
+              <option value="medium" selected>🟡 Medium - Should be addressed soon</option>
+              <option value="high">🔴 High - Urgent attention required</option>
+              <option value="critical">🔴🔴 Critical - Immediate action required</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="hazardObservation"><i class="fas fa-clipboard"></i> Hazard Observation *</label>
+            <textarea class="form-control" id="hazardObservation" name="hazardObservation" rows="6" placeholder="Describe the hazard observation in detail. Include what was observed, where, when, and any potential risks..." required></textarea>
+            <small class="form-text text-muted">Provide as much detail as possible to help with resolution</small>
+          </div>
+
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="fas fa-check"></i> Create Incident Report
+            </button>
+            <a href="/incidences" class="btn btn-secondary btn-lg">
+              <i class="fas fa-times"></i> Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card bg-light">
+      <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="fas fa-lightbulb"></i> Tips</h5>
+      </div>
+      <div class="card-body">
+        <h6>How to report an incident:</h6>
+        <ul class="small">
+          <li>Be specific about the location</li>
+          <li>Include date and time of observation</li>
+          <li>Describe what you observed clearly</li>
+          <li>Indicate the severity level</li>
+          <li>Provide any context or additional details</li>
+        </ul>
+        <hr>
+        <h6>Severity Guide:</h6>
+        <ul class="small">
+          <li><strong>Low:</strong> Minor concerns</li>
+          <li><strong>Medium:</strong> Notable issues</li>
+          <li><strong>High:</strong> Serious concerns</li>
+          <li><strong>Critical:</strong> Immediate danger</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('reportDate').valueAsDate = new Date();
+</script>
